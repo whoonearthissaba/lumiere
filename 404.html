@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — LUMIÈRE</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0a0d">
+<script>
+  // Works at the site root (Cloudflare) and under /lumiere/ (GitHub Pages copy): find the site's base folder.
+  (function () {
+    var p = location.pathname, base = /^\/lumiere(\/|$)/.test(p) ? '/lumiere/' : '/';
+    document.write('<base href="' + base + '">');
+  })();
+</script>
+<link rel="icon" href="assets/brand/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&family=Noto+Sans+Georgian:wght@400;600&family=Noto+Serif+Georgian:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .nf { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 32px 20px; background: radial-gradient(60% 50% at 50% 30%, rgba(255,61,90,.16), transparent 70%); }
+  .nf .mark { width: 64px; height: 64px; margin: 0 auto 22px; }
+  .nf h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(64px, 18vw, 140px); line-height: 1; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .nf h2 { font-family: var(--serif); font-weight: 600; font-size: 26px; margin-top: 10px; }
+  .nf p { color: var(--muted); font-size: 17px; margin: 12px auto 28px; max-width: 440px; }
+  .nf .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .nf .btn { height: 48px; }
+</style>
+</head>
+<body>
+<main class="nf">
+  <div>
+    <img class="mark" src="assets/brand/mark.svg" alt="LUMIÈRE">
+    <h1>404</h1>
+    <h2 id="t">Page not found</h2>
+    <p id="d">This page wasn't found — the link may have changed.</p>
+    <div class="btns"><a class="btn btn-pink" href="index.html" id="h">Home</a><a class="btn btn-line" href="sessions.html" id="s">Showtimes</a></div>
+  </div>
+</main>
+<script>
+  (function () {
+    var T = {
+      ka: ['გვერდი ვერ მოიძებნა', 'ეს გვერდი ვერ მოიძებნა — შესაძლოა ბმული შეიცვალა.', 'მთავარი', 'სეანსები'],
+      en: ['Page not found', "This page wasn't found — the link may have changed.", 'Home', 'Showtimes'],
+      ru: ['Страница не найдена', 'Эта страница не найдена — возможно, ссылка изменилась.', 'Главная', 'Сеансы']
+    };
+    var l = null; try { l = localStorage.getItem('lumiere-lang'); } catch (e) {}
+    if (!T[l]) { var n = (navigator.languages || [navigator.language || 'en']).map(function (x) { return String(x).slice(0, 2).toLowerCase(); }); l = n.filter(function (x) { return T[x]; })[0] || 'en'; }
+    if (localStorage.getItem('lumiere-theme') === 'light') document.documentElement.classList.add('light');
+    var v = T[l]; document.documentElement.lang = l; document.title = '404 — ' + v[0] + ' — LUMIÈRE';
+    document.getElementById('t').textContent = v[0]; document.getElementById('d').textContent = v[1];
+    document.getElementById('h').textContent = v[2]; document.getElementById('s').textContent = v[3];
+  })();
+</script>
+</body>
+</html>
